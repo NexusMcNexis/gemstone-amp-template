@@ -1,0 +1,264 @@
+{
+  "Id": "6f2c1d0e-7a4b-4c3e-9d1a-2b5e8f0c4a61",
+  "TemplateSlug": "gemstone",
+  "Lifecycle": {
+    "RootDir": "./gemstone/",
+    "BaseDirectory": "./gemstone/",
+    "ExecutableLinux": "gemstone-server.sh",
+    "WorkingDir": "",
+    "LinuxCommandLineArgs": "run -- {{$FormattedArgs}}",
+    "CommandLineArgs": "{{$FormattedArgs}}",
+    "CommandLineParameterFormat": "--{0}={1}",
+    "ExitString": "stop"
+  },
+  "Management": {
+    "MaxUsers": 8,
+    "EnvironmentVariables": {
+      "GEMSTONE_DOWNLOAD_KEY": "{{DownloadKey}}",
+      "HOME": "{{$FullBaseDir}}",
+      "XDG_DATA_HOME": "{{$FullBaseDir}}data"
+    }
+  },
+  "Metadata": {
+    "DisplayName": "meta.name",
+    "Description": "meta.description",
+    "Author": "Luke Woods",
+    "URL": "",
+    "DisplayImageSource": "url:https://updates.lastnpc.com/icon.png",
+    "EndpointURIFormat": "",
+    "SpecificDockerImage": "cubecoders/ampbase:debian",
+    "ConfigVersion": "1",
+    "ReleaseNotes": "AMPHOST1: the Gemstone dedicated server (x86_64), updated from Luke's private update server with a checked SHA-256.",
+    "MinAMPVersion": "3.0"
+  },
+  "Console": {
+    "FilterMatchRegex": "\\e\\[(\\d+;)*(\\d+)?[ABCDHJKfmsu]",
+    "ThrowawayMessageRegex": "^(Sentry: .*|Godot Engine v.*|SteamService: .*)$",
+    "AppReadyRegex": "^\\[server\\] ready: Gemstone dedicated server (?<version>[0-9.]+), .*$",
+    "UserJoinRegex": "^\\[server\\] player joined: (?<username>.+)$",
+    "UserLeaveRegex": "^\\[server\\] player left: (?<username>.+)$",
+    "UserChatRegex": "^$",
+    "UpdateAvailableRegex": "^$"
+  },
+  "PortReferences": {
+    "AdminPortRef": "0",
+    "PrimaryApplicationPortRef": "GamePort",
+    "UniversalSleepApplicationUDPPortRef": "0",
+    "UniversalSleepSteamQueryPortRef": "0"
+  },
+  "PortRequirements": [
+    {
+      "Name": "port.GamePort.name",
+      "Description": "port.GamePort.desc",
+      "Ref": "GamePort",
+      "Port": 24601,
+      "Protocol": "UDP"
+    },
+    {
+      "Name": "port.LanPort.name",
+      "Description": "port.LanPort.desc",
+      "Ref": "LanPort",
+      "Port": 24602,
+      "Protocol": "UDP"
+    }
+  ],
+  "UpdateStages": [
+    {
+      "UpdateSource": "CreateDirectory",
+      "UpdateStageName": "Create Server Directory",
+      "UpdateSourcePlatform": "Linux",
+      "UpdateSourceArgs": "{{$FullBaseDir}}"
+    },
+    {
+      "UpdateSource": "Executable",
+      "UpdateStageName": "Gemstone Server Download (SHA-256 checked)",
+      "UpdateSourcePlatform": "Linux",
+      "UpdateSourceData": "/bin/bash",
+      "UpdateSourceArgs": "-c \"echo IyEvdXNyL2Jpbi9lbnYgYmFzaAojIEFNUEhPU1QxOiB0aGUgQU1QIHVwZGF0ZSBzdGFnZSBmb3IgdGhlIEdlbXN0b25lIGRlZGljYXRlZCBzZXJ2ZXIuIEZldGNoZXMKIyB0aGUgbmV3ZXN0IGRlZGljYXRlZC1zZXJ2ZXIgcGFja2FnZSBmcm9tIEx1a2UncyBwcml2YXRlIHVwZGF0ZSBzZXJ2ZXIsCiMgY2hlY2tzIGl0cyBTSEEtMjU2IGFnYWluc3QgdGhlIG9uZSB0aGUgc2VydmVyIHB1Ymxpc2hlcyBmb3IgaXQsIGFuZCBvbmx5CiMgdGhlbiB1bnBhY2tzIGl0IGludG8gREVTVC4gQSBtaXNtYXRjaCBpcyByZWZ1c2VkIGFuZCBub3RoaW5nIGlzIHVucGFja2VkLgojICAgdXBkYXRlLnNoIERFU1QgW0JBU0VfVVJMXSAgICAgICAgKEJBU0VfVVJMIGRlZmF1bHRzIHRvIHRoZSB1cGRhdGUgc2VydmVyKQojIFRoZSBkb3dubG9hZCBrZXkgY29tZXMgZnJvbSAkR0VNU1RPTkVfRE9XTkxPQURfS0VZLCBvciBmcm9tIERFU1QncwojIGdlbXN0b25lX2FtcC5qc29uICgiZG93bmxvYWRfa2V5IiksIGJvdGggd3JpdHRlbiBieSBBTVAgZnJvbSBpdHMgc2VjcmV0CiMgIkRvd25sb2FkIGtleSIgc2V0dGluZy4gSXQgaXMgc2VudCBpbiBhIGhlYWRlciBmcm9tIGEgbW9kZS02MDAgZmlsZSBhbmQKIyBuZXZlciBwcmludGVkLCBsb2dnZWQgb3IgcHV0IG9uIGEgY29tbWFuZCBsaW5lLgpzZXQgLWV1byBwaXBlZmFpbApERVNUPSIkezE6P3VzYWdlOiB1cGRhdGUuc2ggREVTVCBbQkFTRV9VUkxdfSIKQkFTRT0iJHsyOi1odHRwczovL3VwZGF0ZXMubGFzdG5wYy5jb219IgpLRVk9IiR7R0VNU1RPTkVfRE9XTkxPQURfS0VZOi19IgppZiBbIC16ICIkS0VZIiBdICYmIFsgLWYgIiRERVNUL2dlbXN0b25lX2FtcC5qc29uIiBdOyB0aGVuCglLRVk9IiQoc2VkIC1uICdzLy4qImRvd25sb2FkX2tleSJbWzpzcGFjZTpdXSo6W1s6c3BhY2U6XV0qIlwoW14iXSpcKSIuKi9cMS9wJyAiJERFU1QvZ2Vtc3RvbmVfYW1wLmpzb24iIHwgaGVhZCAtMSkiCmZpClsgLW4gIiRLRVkiIF0gfHwgeyBlY2hvICJVUERBVEUgRkFJTEVEOiBubyBkb3dubG9hZCBrZXkgKHBhc3RlIGl0IGludG8gdGhlIERvd25sb2FkIGtleSBzZXR0aW5nKSI7IGV4aXQgMzsgfQpta2RpciAtcCAiJERFU1QiCldPUks9IiQobWt0ZW1wIC1kICIkREVTVC8uZ2Vtc3RvbmUtdXBkYXRlLlhYWFhYWCIpIgp0cmFwICdybSAtcmYgIiRXT1JLIicgRVhJVAooIHVtYXNrIDA3NzsgcHJpbnRmICdYLUdlbXN0b25lLURvd25sb2FkLUtleTogJXNcbicgIiRLRVkiID4gIiRXT1JLL2hlYWRlciIgKQpjdXJsIC1mc1MgLUkgLUggQCIkV09SSy9oZWFkZXIiICIkQkFTRS9sYXRlc3Qvc2VydmVyIiAtbyAiJFdPUksvaGVhZCIgfHwgeyBlY2hvICJVUERBVEUgRkFJTEVEOiB0aGUgdXBkYXRlIHNlcnZlciBkaWRuJ3QgYW5zd2VyIjsgZXhpdCA0OyB9CldBTlQ9IiQodHIgLWQgJ1xyJyA8ICIkV09SSy9oZWFkIiB8IHNlZCAtbiAncy9eW1h4XS1bR2ddZW1zdG9uZS1bU3NdaGEyNTY6W1s6c3BhY2U6XV0qXChbMC05YS1mXVx7NjRcfVwpW1s6c3BhY2U6XV0qJC9cMS9wJyB8IGhlYWQgLTEpIgpWRVJTSU9OPSIkKHRyIC1kICdccicgPCAiJFdPUksvaGVhZCIgfCBzZWQgLW4gJ3MvXltYeF0tW0dnXWVtc3RvbmUtW1Z2XWVyc2lvbjpbWzpzcGFjZTpdXSpcKFswLTkuXSpcKVtbOnNwYWNlOl1dKiQvXDEvcCcgfCBoZWFkIC0xKSIKWyAtbiAiJFdBTlQiIF0gfHwgeyBlY2hvICJVUERBVEUgUkVGVVNFRDogdGhlIHVwZGF0ZSBzZXJ2ZXIgZ2F2ZSBubyBjaGVja3N1bSBmb3IgdGhlIHBhY2thZ2UiOyBleGl0IDU7IH0KY3VybCAtZnNTIC1IIEAiJFdPUksvaGVhZGVyIiAiJEJBU0UvbGF0ZXN0L3NlcnZlciIgLW8gIiRXT1JLL3BhY2thZ2UudGFyLmd6IiB8fCB7IGVjaG8gIlVQREFURSBGQUlMRUQ6IHRoZSBkb3dubG9hZCBmYWlsZWQiOyBleGl0IDQ7IH0KR09UPSIkKHNoYTI1NnN1bSAiJFdPUksvcGFja2FnZS50YXIuZ3oiIHwgY3V0IC1kJyAnIC1mMSkiCmlmIFsgIiRHT1QiICE9ICIkV0FOVCIgXTsgdGhlbgoJZWNobyAiVVBEQVRFIFJFRlVTRUQ6IGNoZWNrc3VtIG1pc21hdGNoICh0aGUgcGFja2FnZSBpcyBkYW1hZ2VkIG9yIG5vdCB0aGUgcHVibGlzaGVkIG9uZSk7IG5vdGhpbmcgd2FzIHVucGFja2VkIgoJZXhpdCA2CmZpCnRhciAteHpmICIkV09SSy9wYWNrYWdlLnRhci5neiIgLUMgIiRERVNUIgpbIC1uICIkVkVSU0lPTiIgXSAmJiBwcmludGYgJyVzXG4nICIkVkVSU0lPTiIgPiAiJERFU1QvVkVSU0lPTiIKZWNobyAiVVBEQVRFIE9LICR7VkVSU0lPTjotdW5rbm93bn0iCg== | base64 -d > \\\"{{$FullBaseDir}}.amp-update.sh\\\" && bash \\\"{{$FullBaseDir}}.amp-update.sh\\\" \\\"{{$FullBaseDir}}\\\" \\\"{{UpdateServer}}\\\"\""
+    }
+  ],
+  "Settings": [
+    {
+      "FieldName": "ServerName",
+      "ParamFieldName": "name",
+      "Category": "category.gemstone:sports_esports",
+      "DisplayName": "setting.ServerName.name",
+      "Description": "setting.ServerName.desc",
+      "InputType": "text",
+      "DefaultValue": "Gemstone Server",
+      "Order": 1,
+      "IncludeInCommandLine": true,
+      "IncludeInConfigFile": false,
+      "MaxLength": 64
+    },
+    {
+      "FieldName": "World",
+      "ParamFieldName": "world",
+      "Category": "category.gemstone:sports_esports",
+      "DisplayName": "setting.World.name",
+      "Description": "setting.World.desc",
+      "InputType": "text",
+      "DefaultValue": "world",
+      "Order": 2,
+      "IncludeInCommandLine": true,
+      "IncludeInConfigFile": false,
+      "MaxLength": 40
+    },
+    {
+      "FieldName": "$GamePort",
+      "ParamFieldName": "port",
+      "Category": "category.gemstone:sports_esports",
+      "DisplayName": "setting.$GamePort.name",
+      "Description": "setting.$GamePort.desc",
+      "InputType": "number",
+      "DefaultValue": "24601",
+      "Order": 3,
+      "IncludeInCommandLine": true,
+      "IncludeInConfigFile": false,
+      "MinValue": 1024,
+      "MaxValue": 65535,
+      "Hidden": true
+    },
+    {
+      "FieldName": "ServerPassword",
+      "ParamFieldName": "server.password",
+      "Category": "category.gemstone:sports_esports",
+      "DisplayName": "setting.ServerPassword.name",
+      "Description": "setting.ServerPassword.desc",
+      "InputType": "password",
+      "DefaultValue": "",
+      "Order": 4,
+      "IncludeInCommandLine": false,
+      "IncludeInConfigFile": true
+    },
+    {
+      "FieldName": "MaxPlayers",
+      "ParamFieldName": "max-players",
+      "Category": "category.gemstone:sports_esports",
+      "DisplayName": "setting.MaxPlayers.name",
+      "Description": "setting.MaxPlayers.desc",
+      "InputType": "number",
+      "DefaultValue": "8",
+      "Order": 5,
+      "IncludeInCommandLine": true,
+      "IncludeInConfigFile": false,
+      "MinValue": 2,
+      "MaxValue": 8
+    },
+    {
+      "FieldName": "Creative",
+      "ParamFieldName": "creative",
+      "Category": "category.gemstone:sports_esports",
+      "DisplayName": "setting.Creative.name",
+      "Description": "setting.Creative.desc",
+      "InputType": "enum",
+      "DefaultValue": "false",
+      "Order": 6,
+      "IncludeInCommandLine": true,
+      "IncludeInConfigFile": false,
+      "EnumValues": {
+        "false": "Off",
+        "true": "On"
+      }
+    },
+    {
+      "FieldName": "Admins",
+      "ParamFieldName": "admins",
+      "Category": "category.gemstone:sports_esports",
+      "DisplayName": "setting.Admins.name",
+      "Description": "setting.Admins.desc",
+      "InputType": "text",
+      "DefaultValue": "",
+      "Order": 7,
+      "IncludeInCommandLine": true,
+      "IncludeInConfigFile": false,
+      "SkipIfEmpty": true,
+      "MaxLength": 400
+    },
+    {
+      "FieldName": "Motd",
+      "ParamFieldName": "motd",
+      "Category": "category.gemstone:sports_esports",
+      "DisplayName": "setting.Motd.name",
+      "Description": "setting.Motd.desc",
+      "InputType": "text",
+      "DefaultValue": "",
+      "Order": 8,
+      "IncludeInCommandLine": true,
+      "IncludeInConfigFile": false,
+      "SkipIfEmpty": true,
+      "MaxLength": 200
+    },
+    {
+      "FieldName": "DownloadKey",
+      "ParamFieldName": "$.download_key",
+      "Category": "category.gemstone:sports_esports",
+      "DisplayName": "setting.DownloadKey.name",
+      "Description": "setting.DownloadKey.desc",
+      "InputType": "password",
+      "DefaultValue": "",
+      "Order": 20,
+      "IncludeInCommandLine": false,
+      "IncludeInConfigFile": true,
+      "ExcludeFromImport": true
+    },
+    {
+      "FieldName": "UpdateServer",
+      "ParamFieldName": "",
+      "Category": "category.gemstone:sports_esports",
+      "DisplayName": "setting.UpdateServer.name",
+      "Description": "setting.UpdateServer.desc",
+      "InputType": "text",
+      "DefaultValue": "https://updates.lastnpc.com",
+      "Order": 21,
+      "IncludeInCommandLine": false,
+      "IncludeInConfigFile": false,
+      "Hidden": true
+    }
+  ],
+  "ConfigFileMappings": [
+    {
+      "ConfigFile": "gemstone_amp.json",
+      "ConfigType": "json",
+      "AutoMap": true
+    },
+    {
+      "ConfigFile": "data/gemstone-server/server/server.cfg",
+      "ConfigType": "ini",
+      "ConfigFormat": "{0}=\"{1}\"",
+      "ConfigFormatRegex": "^(?<key>.+?)\\s*=\\s*\"(?<value>.*?)\"$",
+      "AutoMap": true
+    }
+  ],
+  "Locale": {
+    "en": {
+      "meta.name": "Gemstone: A Different Path",
+      "meta.description": "Gemstone: A Different Path dedicated server (headless)",
+      "category.gemstone": "Gemstone",
+      "port.GamePort.name": "Game Port",
+      "port.GamePort.desc": "UDP port players join on.",
+      "port.LanPort.name": "LAN Discovery Port",
+      "port.LanPort.desc": "UDP port the game's local network search uses (fixed, 24602).",
+      "setting.ServerName.name": "Server Name",
+      "setting.ServerName.desc": "The name a server list shows (up to 64 characters).",
+      "setting.World.name": "World",
+      "setting.World.desc": "The world's save name: letters, digits, - and _ only.",
+      "setting.$GamePort.name": "Game Port",
+      "setting.$GamePort.desc": "UDP port players join on (1024 to 65535).",
+      "setting.ServerPassword.name": "Server Password",
+      "setting.ServerPassword.desc": "Players need this to join. Leave empty for none.",
+      "setting.MaxPlayers.name": "Max Players",
+      "setting.MaxPlayers.desc": "Most players at once (2 to 8).",
+      "setting.Creative.name": "Creative",
+      "setting.Creative.desc": "The world in Creative (free building), or Survival.",
+      "setting.Admins.name": "Admins",
+      "setting.Admins.desc": "Player names that are admins from the start, comma-separated.",
+      "setting.Motd.name": "Message of the Day",
+      "setting.Motd.desc": "Said in chat to each player who joins (up to 200 characters).",
+      "setting.DownloadKey.name": "Download Key",
+      "setting.DownloadKey.desc": "Your private update server's download key, for updates. Paste it here yourself; it is kept secret and never shown.",
+      "setting.UpdateServer.name": "Update Server",
+      "setting.UpdateServer.desc": "Where updates come from."
+    }
+  }
+}
