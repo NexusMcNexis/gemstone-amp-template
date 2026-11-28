@@ -70,6 +70,21 @@
       "UpdateSourceArgs": "{{$FullBaseDir}}"
     },
     {
+      "UpdateStageName": "Write Download Key File",
+      "UpdateSourcePlatform": "Linux",
+      "UpdateSource": "CreateFile",
+      "UpdateSourceData": "{\"download_key\": \"{{DownloadKey}}\"}",
+      "UpdateSourceArgs": "{{$FullBaseDir}}gemstone_amp.json",
+      "OverwriteExistingFiles": true
+    },
+    {
+      "UpdateSource": "Executable",
+      "UpdateStageName": "Make Download Key File Private",
+      "UpdateSourcePlatform": "Linux",
+      "UpdateSourceData": "/bin/chmod",
+      "UpdateSourceArgs": "600 \"{{$FullBaseDir}}gemstone_amp.json\""
+    },
+    {
       "UpdateSource": "Executable",
       "UpdateStageName": "Gemstone Server Download (SHA-256 checked)",
       "UpdateSourcePlatform": "Linux",
