@@ -268,7 +268,7 @@
       "setting.Creative.name": "Creative",
       "setting.Creative.desc": "The world in Creative (free building), or Survival.",
       "setting.Admins.name": "Admins",
-      "setting.Admins.desc": "Player names that are admins from the start, comma-separated.",
+      "setting.Admins.desc": "Player names that are admins from the start, comma-separated. Or, later, type op <name> in this console. With no admin at all, the console prints a one-time code when the server starts: type /claim <code> in the game to become the admin.",
       "setting.Motd.name": "Message of the Day",
       "setting.Motd.desc": "Said in chat to each player who joins (up to 200 characters).",
       "setting.DownloadKey.name": "Download Key",
