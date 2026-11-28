@@ -18,5 +18,28 @@ dedicated server, so Luke's AMP 3 panel can fetch it as a template source.
 Updating: copy the regenerated `gemstone.ampspec` here, commit, push, then
 on the panel use Settings > Templates > "Fetch latest templates".
 
-No game code, keys or secrets are ever kept here. The server's download key
-is a password setting pasted into the panel by hand.
+## Updates without a key
+
+The template's update stage downloads the server from the public route on
+updates.lastnpc.com, so the **Download Key** setting can stay empty:
+
+1. `https://updates.lastnpc.com/public/server.json` gives the newest version,
+   its SHA-256 and size, for example
+   `{"version":"26.11.2705","sha256":"…","size":…,"url":"https://updates.lastnpc.com/public/server/26.11.2705"}`.
+2. `https://updates.lastnpc.com/public/server/<version>` is that package.
+3. The stage checks the download's SHA-256 against `server.json` and unpacks it
+   only if they match. On a mismatch it refuses and unpacks nothing.
+
+To fetch it by hand:
+
+```bash
+curl -fsS https://updates.lastnpc.com/public/server.json
+curl -fL -o gemstone-server.tar.gz https://updates.lastnpc.com/public/server/26.11.2705
+sha256sum gemstone-server.tar.gz    # must match "sha256" from server.json
+```
+
+Only the dedicated server is public. The game's own builds are not served here.
+
+No game code, keys or secrets are ever kept here. The Download Key setting is
+optional and only needed for private test builds. It is a password setting
+pasted into the panel by hand.
