@@ -24,7 +24,7 @@
     "Description": "meta.description",
     "Author": "Luke Woods",
     "URL": "",
-    "DisplayImageSource": "url:https://updates.lastnpc.com/icon.png",
+    "DisplayImageSource": "url:https://raw.githubusercontent.com/NexusMcNexis/gemstone-amp-template/main/images/steam_capsule_wide.png",
     "EndpointURIFormat": "",
     "SpecificDockerImage": "cubecoders/ampbase:debian",
     "ConfigVersion": "1",
