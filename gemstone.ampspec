@@ -6,9 +6,9 @@
     "BaseDirectory": "./gemstone/",
     "ExecutableLinux": "gemstone-server.sh",
     "WorkingDir": "",
-    "LinuxCommandLineArgs": "run -- {{$FormattedArgs}}",
-    "CommandLineArgs": "{{$FormattedArgs}}",
-    "CommandLineParameterFormat": "--{0}={1}",
+    "LinuxCommandLineArgs": "",
+    "CommandLineArgs": "run -- {{$FormattedArgs}}",
+    "CommandLineParameterFormat": "--{0}=\"{1}\"",
     "ExitString": "stop"
   },
   "Management": {
