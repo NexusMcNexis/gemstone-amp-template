@@ -60,6 +60,13 @@
       "Ref": "LanPort",
       "Port": 24602,
       "Protocol": "UDP"
+    },
+    {
+      "Name": "port.LanAskPort.name",
+      "Description": "port.LanAskPort.desc",
+      "Ref": "LanAskPort",
+      "Port": 24603,
+      "Protocol": "UDP"
     }
   ],
   "UpdateStages": [
@@ -255,6 +262,8 @@
       "port.GamePort.desc": "UDP port players join on.",
       "port.LanPort.name": "LAN Discovery Port",
       "port.LanPort.desc": "UDP port the game's local network search uses (fixed, 24602).",
+      "port.LanAskPort.name": "LAN Search Port",
+      "port.LanAskPort.desc": "UDP port a player's Servers list asks on to find this server on the local network (fixed, 24603). Without it the server is not listed \"on your network\"; players can still add it by address.",
       "setting.ServerName.name": "Server Name",
       "setting.ServerName.desc": "The name a server list shows (up to 64 characters).",
       "setting.World.name": "World",
